@@ -1,0 +1,47 @@
+{
+  "name": "termo-duelo",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "electron:compile": "tsc -p electron",
+    "proto:sync": "node -e \"require('fs').copyFileSync('../Termo_backend/src/main/proto/termo_duelo.proto', 'proto/termo_duelo.proto')\"",
+    "electron:dev": "concurrently -k -n ng,electron \"ng serve\" \"wait-on http-get://localhost:4200 && npm run electron:compile && electron . --dev\"",
+    "electron:start": "ng build --base-href ./ && npm run electron:compile && electron ."
+  },
+  "private": true,
+  "packageManager": "npm@11.17.0",
+  "dependencies": {
+    "@angular/common": "^22.1.0",
+    "@angular/compiler": "^22.1.0",
+    "@angular/core": "^22.1.0",
+    "@angular/forms": "^22.1.0",
+    "@angular/platform-browser": "^22.1.0",
+    "@angular/router": "^22.1.0",
+    "@fontsource/bricolage-grotesque": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/instrument-sans": "^5.3.0",
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.1.5",
+    "@angular/cli": "^22.1.5",
+    "@angular/compiler-cli": "^22.1.0",
+    "@types/node": "^24.19.2",
+    "concurrently": "^10.0.6",
+    "electron": "^45.2.3",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "wait-on": "^9.5.1"
+  },
+  "allowScripts": {
+    "electron@45.2.3": true
+  },
+  "main": "dist-electron/main.js"
+}

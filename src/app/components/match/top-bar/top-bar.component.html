@@ -1,0 +1,23 @@
+<div class="brand">
+  <app-logo />
+  <div>
+    <p class="name">Termo Duelo</p>
+    <p class="match">Partida {{ matchId() }} · os dois jogam ao mesmo tempo</p>
+  </div>
+</div>
+
+<div class="timer" role="timer">
+  <p class="eyebrow">Tempo de partida</p>
+  <p class="clock">{{ clock() }}</p>
+</div>
+
+<div class="actions">
+  <p class="connection" [class.offline]="!online()">
+    @if (online()) {
+      <img src="assets/icons/status-dot.svg" width="8" height="8" alt="" />
+    } @else {
+      <span class="warning-dot"></span>
+    }
+    {{ connectionLabel() }}
+  </p>
+</div>
